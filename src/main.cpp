@@ -32,7 +32,7 @@ namespace
             return;
         }
         *path /= "NoHealthRegen.log";
-        auto sink = std::make_shared<spdlog::sinks::basic_file_sink_mt>(path->native(), true);
+        auto sink = std::make_shared<spdlog::sinks::basic_file_sink_mt>(path->string(), true);
         auto logger = std::make_shared<spdlog::logger>("global log", std::move(sink));
         spdlog::set_default_logger(std::move(logger));
         spdlog::set_level(spdlog::level::info);
