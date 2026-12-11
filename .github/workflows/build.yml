@@ -2,7 +2,11 @@ name: build
 
 on:
   push:
+    branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -20,11 +24,17 @@ jobs:
       - name: Atualizar repositorio de pacotes
         run: xmake repo --update
 
-      - name: Configurar (Skyrim SE + AE)
-        run: xmake f -m releasedbg -a x64 --skyrim_se=y --skyrim_ae=y --skyrim_vr=n --yes
+      - name: Configurar
+        shell: pwsh
+        run: |
+          xmake f -m releasedbg -a x64 --yes -vD 2>&1 | Tee-Object -FilePath log-1-configurar.txt
+          if ($LASTEXITCODE -ne 0) { exit 1 }
 
       - name: Compilar
-        run: xmake build --yes -vD
+        shell: pwsh
+        run: |
+          xmake build --yes -vD 2>&1 | Tee-Object -FilePath log-2-compilar.txt
+          if ($LASTEXITCODE -ne 0) { exit 1 }
 
       - name: Montar pacote
         shell: pwsh
@@ -39,3 +49,25 @@ jobs:
         with:
           name: NoHealthRegen
           path: pkg
+
+      # Publica o final dos logs na branch "logs" para facilitar o diagnostico
+      - name: Publicar logs
+        if: always()
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $d = Join-Path $env:RUNNER_TEMP "logs"
+          New-Item -ItemType Directory -Force -Path $d | Out-Null
+          foreach ($f in Get-ChildItem -Filter "log-*.txt") {
+            Get-Content $f.FullName -Tail 400 | Set-Content (Join-Path $d $f.Name)
+          }
+          "run $env:GITHUB_RUN_ID" | Set-Content (Join-Path $d "info.txt")
+          Set-Location $d
+          git init -q
+          git checkout -q -b logs
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -q -m "logs da execucao $env:GITHUB_RUN_ID"
+          git push -q -f "https://x-access-token:$($env:GH_TOKEN)@github.com/$($env:GITHUB_REPOSITORY).git" logs
