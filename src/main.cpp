@@ -75,7 +75,7 @@ namespace
                 } else if (key == "NormalHealRate") {
                     g_cfg.normalRate = std::stof(val);
                 } else if (key == "IntervalMs") {
-                    g_cfg.intervalMs = std::max(100, std::stoi(val));
+                    g_cfg.intervalMs = (std::max)(100, std::stoi(val));
                 }
             } catch (...) {
                 spdlog::warn("valor invalido para {} no .ini", key);
