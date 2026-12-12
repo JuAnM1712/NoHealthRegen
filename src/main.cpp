@@ -22,11 +22,32 @@ namespace
 {
     constexpr auto kIniPath = "Data/SKSE/Plugins/NoHealthRegen.ini";
 
-    std::atomic<bool> g_enabled{ true };         // true = no natural regen
-    std::atomic<bool> g_restorePending{ false }; // restore normal HealRate once
     std::atomic<bool> g_loopStarted{ false };
-    float g_normalRate = 0.7f;                   // HealRate used when disabled
-    int   g_intervalMs = 1000;                   // re-apply interval
+    int g_intervalMs = 1000;  // re-apply interval
+
+    // One regeneration stat (health, magicka, ...) controlled by the plugin.
+    struct Stat
+    {
+        Stat(const char* a_enabledKey, const char* a_rateKey, const char* a_label,
+             RE::ActorValue a_av, bool a_enabled, float a_normalRate) :
+            enabledKey(a_enabledKey), rateKey(a_rateKey), label(a_label),
+            av(a_av), enabled(a_enabled), normalRate(a_normalRate)
+        {}
+
+        const char*       enabledKey;     // .ini key: true = no natural regen
+        const char*       rateKey;        // .ini key: rate restored when disabled
+        const char*       label;          // menu text
+        RE::ActorValue    av;
+        std::atomic<bool> enabled;
+        std::atomic<bool> restorePending{ false };  // restore normal rate once
+        float             normalRate;
+    };
+
+    Stat g_health{ "Enabled", "NormalHealRate", "Remove natural health regeneration",
+                   RE::ActorValue::kHealRate, true, 0.7f };
+    Stat g_magicka{ "MagickaEnabled", "NormalMagickaRate", "Remove natural magicka regeneration",
+                    RE::ActorValue::kMagickaRate, false, 3.0f };
+    Stat* const g_stats[] = { &g_health, &g_magicka };
 
     void SetupLog()
     {
@@ -73,23 +94,27 @@ namespace
             const auto val = Trim(line.substr(eq + 1));
 
             try {
-                if (key == "Enabled") {
-                    g_enabled = (val == "1" || val == "true" || val == "True");
-                } else if (key == "NormalHealRate") {
-                    g_normalRate = std::stof(val);
-                } else if (key == "IntervalMs") {
+                if (key == "IntervalMs") {
                     g_intervalMs = (std::max)(100, std::stoi(val));
+                }
+                for (auto* st : g_stats) {
+                    if (key == st->enabledKey) {
+                        st->enabled = (val == "1" || val == "true" || val == "True");
+                    } else if (key == st->rateKey) {
+                        st->normalRate = std::stof(val);
+                    }
                 }
             } catch (...) {
                 spdlog::warn("invalid value for {} in .ini", key);
             }
         }
-        spdlog::info("config: Enabled={} NormalHealRate={} IntervalMs={}",
-            g_enabled.load(), g_normalRate, g_intervalMs);
+        spdlog::info("config: health={} (normal {}), magicka={} (normal {}), IntervalMs={}",
+            g_health.enabled.load(), g_health.normalRate,
+            g_magicka.enabled.load(), g_magicka.normalRate, g_intervalMs);
     }
 
-    // Rewrites only the Enabled= line, keeping the rest of the file.
-    void SaveEnabled(bool enabled)
+    // Rewrites only the line "key=" (or adds it), keeping the rest of the file.
+    void SaveSetting(const std::string& key, bool enabled)
     {
         std::vector<std::string> lines;
         {
@@ -103,24 +128,39 @@ namespace
             }
         }
 
-        const std::string newLine = std::string("Enabled=") + (enabled ? "1" : "0");
+        const std::string newLine = key + "=" + (enabled ? "1" : "0");
         bool replaced = false;
         for (auto& l : lines) {
             const auto t = Trim(l);
-            if (t.rfind("Enabled", 0) == 0 && t.find('=') != std::string::npos) {
+            const auto eq = t.find('=');
+            if (eq != std::string::npos && Trim(t.substr(0, eq)) == key) {
                 l = newLine;
                 replaced = true;
                 break;
             }
         }
         if (!replaced) {
-            lines.push_back("[General]");
             lines.push_back(newLine);
         }
 
         std::ofstream out(kIniPath, std::ios::trunc);
         for (const auto& l : lines) {
             out << l << "\n";
+        }
+    }
+
+    void ApplyStat(RE::ActorValueOwner* avo, Stat& st)
+    {
+        const float current = avo->GetBaseActorValue(st.av);
+
+        if (st.enabled) {
+            if (current != 0.0f) {
+                avo->SetBaseActorValue(st.av, 0.0f);
+                spdlog::info("{} base: {} -> 0", st.rateKey, current);
+            }
+        } else if (st.restorePending.exchange(false)) {
+            avo->SetBaseActorValue(st.av, st.normalRate);
+            spdlog::info("{} base restored: {} -> {}", st.rateKey, current, st.normalRate);
         }
     }
 
@@ -132,16 +172,8 @@ namespace
         }
 
         auto* avo = player->AsActorValueOwner();
-        const float current = avo->GetBaseActorValue(RE::ActorValue::kHealRate);
-
-        if (g_enabled) {
-            if (current != 0.0f) {
-                avo->SetBaseActorValue(RE::ActorValue::kHealRate, 0.0f);
-                spdlog::info("HealRate base: {} -> 0", current);
-            }
-        } else if (g_restorePending.exchange(false)) {
-            avo->SetBaseActorValue(RE::ActorValue::kHealRate, g_normalRate);
-            spdlog::info("HealRate base restored: {} -> {}", current, g_normalRate);
+        for (auto* st : g_stats) {
+            ApplyStat(avo, *st);
         }
     }
 
@@ -166,29 +198,32 @@ namespace
         }).detach();
     }
 
-    void SetEnabled(bool enabled)
+    void SetEnabled(Stat& st, bool enabled)
     {
-        g_enabled = enabled;
+        st.enabled = enabled;
         if (!enabled) {
-            g_restorePending = true;
+            st.restorePending = true;
         }
-        SaveEnabled(enabled);
+        SaveSetting(st.enabledKey, enabled);
         QueueApply();
-        spdlog::info("toggled from menu: Enabled={}", enabled);
+        spdlog::info("toggled from menu: {}={}", st.enabledKey, enabled);
     }
 
     // ---- SKSE Menu Framework page ----
     void __stdcall RenderMenu()
     {
-        bool enabled = g_enabled.load();
-
         ImGuiMCP::SeparatorText("No Health Regen");
-        if (ImGuiMCP::Checkbox("Remove natural health regeneration", &enabled)) {
-            SetEnabled(enabled);
+
+        for (auto* st : g_stats) {
+            bool enabled = st->enabled.load();
+            if (ImGuiMCP::Checkbox(st->label, &enabled)) {
+                SetEnabled(*st, enabled);
+            }
         }
+
         ImGuiMCP::TextWrapped(
-            "ON: the player's health no longer regenerates by itself. "
-            "OFF: the normal health regeneration is restored. "
+            "Checked: that stat no longer regenerates by itself. "
+            "Unchecked: the normal regeneration is restored. "
             "Potions, food and healing spells always work.");
     }
 
@@ -211,8 +246,10 @@ namespace
             break;
         case SKSE::MessagingInterface::kPostLoadGame:
         case SKSE::MessagingInterface::kNewGame:
-            if (!g_enabled) {
-                g_restorePending = true;
+            for (auto* st : g_stats) {
+                if (!st->enabled) {
+                    st->restorePending = true;
+                }
             }
             Apply();
             break;
