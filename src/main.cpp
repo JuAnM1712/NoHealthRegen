@@ -1,6 +1,7 @@
-// NoHealthRegen - plugin SKSE (CommonLibSSE-NG)
-// Zera a regeneração natural de vida do jogador (ActorValue HealRate).
-// Poções, magias de cura e comida continuam funcionando normalmente.
+// NoHealthRegen - SKSE plugin (CommonLibSSE-NG)
+// Sets the player's base HealRate to zero (no natural health regeneration).
+// Potions, healing spells and food keep working normally.
+// Optional in-game menu via SKSE Menu Framework (if installed).
 
 #include "pch.h"
 
@@ -9,21 +10,23 @@
 #include <algorithm>
 #include <atomic>
 #include <chrono>
+#include <filesystem>
 #include <fstream>
 #include <string>
 #include <thread>
+#include <vector>
+
+#include "SKSEMenuFramework.h"
 
 namespace
 {
-    struct Config
-    {
-        bool  enabled = true;        // true = sem regeneração; false = restaura o valor normal
-        float normalRate = 0.7f;     // HealRate usado ao desativar (valor padrão do jogo)
-        int   intervalMs = 1000;     // de quanto em quanto tempo reaplicar
-    };
+    constexpr auto kIniPath = "Data/SKSE/Plugins/NoHealthRegen.ini";
 
-    Config g_cfg;
+    std::atomic<bool> g_enabled{ true };         // true = no natural regen
+    std::atomic<bool> g_restorePending{ false }; // restore normal HealRate once
     std::atomic<bool> g_loopStarted{ false };
+    float g_normalRate = 0.7f;                   // HealRate used when disabled
+    int   g_intervalMs = 1000;                   // re-apply interval
 
     void SetupLog()
     {
@@ -47,12 +50,12 @@ namespace
         return s;
     }
 
-    // Parser de .ini bem simples (chave=valor, ignora [seções] e ; comentários)
+    // Very simple .ini parser (key=value, ignores [sections] and ; comments)
     void LoadConfig()
     {
-        std::ifstream file("Data/SKSE/Plugins/NoHealthRegen.ini");
+        std::ifstream file(kIniPath);
         if (!file.is_open()) {
-            spdlog::warn("NoHealthRegen.ini nao encontrado, usando valores padrao");
+            spdlog::warn("NoHealthRegen.ini not found, using defaults");
             return;
         }
 
@@ -71,18 +74,54 @@ namespace
 
             try {
                 if (key == "Enabled") {
-                    g_cfg.enabled = (val == "1" || val == "true" || val == "True");
+                    g_enabled = (val == "1" || val == "true" || val == "True");
                 } else if (key == "NormalHealRate") {
-                    g_cfg.normalRate = std::stof(val);
+                    g_normalRate = std::stof(val);
                 } else if (key == "IntervalMs") {
-                    g_cfg.intervalMs = (std::max)(100, std::stoi(val));
+                    g_intervalMs = (std::max)(100, std::stoi(val));
                 }
             } catch (...) {
-                spdlog::warn("valor invalido para {} no .ini", key);
+                spdlog::warn("invalid value for {} in .ini", key);
             }
         }
         spdlog::info("config: Enabled={} NormalHealRate={} IntervalMs={}",
-            g_cfg.enabled, g_cfg.normalRate, g_cfg.intervalMs);
+            g_enabled.load(), g_normalRate, g_intervalMs);
+    }
+
+    // Rewrites only the Enabled= line, keeping the rest of the file.
+    void SaveEnabled(bool enabled)
+    {
+        std::vector<std::string> lines;
+        {
+            std::ifstream in(kIniPath);
+            std::string line;
+            while (std::getline(in, line)) {
+                if (!line.empty() && line.back() == '\r') {
+                    line.pop_back();
+                }
+                lines.push_back(line);
+            }
+        }
+
+        const std::string newLine = std::string("Enabled=") + (enabled ? "1" : "0");
+        bool replaced = false;
+        for (auto& l : lines) {
+            const auto t = Trim(l);
+            if (t.rfind("Enabled", 0) == 0 && t.find('=') != std::string::npos) {
+                l = newLine;
+                replaced = true;
+                break;
+            }
+        }
+        if (!replaced) {
+            lines.push_back("[General]");
+            lines.push_back(newLine);
+        }
+
+        std::ofstream out(kIniPath, std::ios::trunc);
+        for (const auto& l : lines) {
+            out << l << "\n";
+        }
     }
 
     void Apply()
@@ -93,30 +132,75 @@ namespace
         }
 
         auto* avo = player->AsActorValueOwner();
-        const float target = g_cfg.enabled ? 0.0f : g_cfg.normalRate;
         const float current = avo->GetBaseActorValue(RE::ActorValue::kHealRate);
 
-        if (current != target) {
-            avo->SetBaseActorValue(RE::ActorValue::kHealRate, target);
-            spdlog::info("HealRate base: {} -> {}", current, target);
+        if (g_enabled) {
+            if (current != 0.0f) {
+                avo->SetBaseActorValue(RE::ActorValue::kHealRate, 0.0f);
+                spdlog::info("HealRate base: {} -> 0", current);
+            }
+        } else if (g_restorePending.exchange(false)) {
+            avo->SetBaseActorValue(RE::ActorValue::kHealRate, g_normalRate);
+            spdlog::info("HealRate base restored: {} -> {}", current, g_normalRate);
         }
     }
 
-    // Reaplica periodicamente, caso outro mod ou efeito altere o valor.
-    // Só roda quando Enabled=true; com Enabled=false o valor é restaurado uma vez por carregamento.
+    void QueueApply()
+    {
+        if (auto* tasks = SKSE::GetTaskInterface()) {
+            tasks->AddTask([] { Apply(); });
+        }
+    }
+
+    // Re-applies periodically in case other mods change the value.
     void StartLoop()
     {
-        if (!g_cfg.enabled || g_loopStarted.exchange(true)) {
+        if (g_loopStarted.exchange(true)) {
             return;
         }
         std::thread([] {
             while (true) {
-                std::this_thread::sleep_for(std::chrono::milliseconds(g_cfg.intervalMs));
-                if (auto* tasks = SKSE::GetTaskInterface()) {
-                    tasks->AddTask([] { Apply(); });
-                }
+                std::this_thread::sleep_for(std::chrono::milliseconds(g_intervalMs));
+                QueueApply();
             }
         }).detach();
+    }
+
+    void SetEnabled(bool enabled)
+    {
+        g_enabled = enabled;
+        if (!enabled) {
+            g_restorePending = true;
+        }
+        SaveEnabled(enabled);
+        QueueApply();
+        spdlog::info("toggled from menu: Enabled={}", enabled);
+    }
+
+    // ---- SKSE Menu Framework page ----
+    void __stdcall RenderMenu()
+    {
+        bool enabled = g_enabled.load();
+
+        ImGuiMCP::SeparatorText("No Health Regen");
+        if (ImGuiMCP::Checkbox("Remove natural health regeneration", &enabled)) {
+            SetEnabled(enabled);
+        }
+        ImGuiMCP::TextWrapped(
+            "ON: the player's health no longer regenerates by itself. "
+            "OFF: the normal health regeneration is restored. "
+            "Potions, food and healing spells always work.");
+    }
+
+    void RegisterMenu()
+    {
+        if (!SKSEMenuFramework::IsInstalled()) {
+            spdlog::info("SKSE Menu Framework not installed; menu disabled (use the .ini)");
+            return;
+        }
+        SKSEMenuFramework::SetSection("No Health Regen");
+        SKSEMenuFramework::AddSectionItem("Settings", RenderMenu);
+        spdlog::info("menu registered");
     }
 
     void OnMessage(SKSE::MessagingInterface::Message* msg)
@@ -127,6 +211,9 @@ namespace
             break;
         case SKSE::MessagingInterface::kPostLoadGame:
         case SKSE::MessagingInterface::kNewGame:
+            if (!g_enabled) {
+                g_restorePending = true;
+            }
             Apply();
             break;
         default:
@@ -142,6 +229,7 @@ SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* skse)
     LoadConfig();
 
     SKSE::GetMessagingInterface()->RegisterListener(OnMessage);
-    spdlog::info("NoHealthRegen carregado");
+    RegisterMenu();
+    spdlog::info("NoHealthRegen loaded");
     return true;
 }
