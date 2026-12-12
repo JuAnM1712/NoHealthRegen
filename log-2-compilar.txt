@@ -1,0 +1,119 @@
+C:\ProgramData\Chocolatey\bin\aria2c.exe --no-conf=true --console-log-level=notice "--user-agent=Xmake/3.1.3+HEAD.e844abc40 (Windows;)" --async-dns=false --split=5 --max-connection-per-server=4 --min-split-size=1M --allow-overwrite=true --auto-file-renaming=false --dir=C:\Users\RUNNER~1\AppData\Local\Temp\.xmake\261212 --out=_7fd5b731c2b548eedd18e1df6af99a34.7z https://github.com/alandtse/CommonLibSSE-NG/releases/download/v20.0.0/commonlibsse-ng-prebuilt-v20.0.0-all-msvc.7z
+
+12/12 14:04:32 [[1;32mNOTICE[0m] Downloading 1 item(s)
+
+12/12 14:04:32 [[1;32mNOTICE[0m] CUID#7 - Redirecting to https://release-assets.githubusercontent.com/github-production-release-asset/398923224/878f124e-26a5-4085-9c61-bf047a6b3447?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-12T14%3A44%3A48Z&rscd=attachment%3B+filename%3Dcommonlibsse-ng-prebuilt-v20.0.0-all-msvc.7z&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-12T13%3A44%3A40Z&ske=2026-12-12T14%3A44%3A48Z&sks=b&skv=2018-11-09&sig=dkwMMi1uIEgq4AWiKDVLi%2BclKYtLkazAOeNXDgZ9z9s%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzA4NjA2NSwibmJmIjoxNzk3MDg0MjY1LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.UgJh1FZ4vTrzj8tklnb1JdVDZvrxh9D1m_yEASOthUA&response-content-disposition=attachment%3B%20filename%3Dcommonlibsse-ng-prebuilt-v20.0.0-all-msvc.7z&response-content-type=application%2Foctet-stream
+
+12/12 14:04:32 [[1;32mNOTICE[0m] Allocating disk space. Use --file-allocation=none to disable it. See --file-allocation option in man page for more details.
+
+12/12 14:04:33 [[1;32mNOTICE[0m] CUID#9 - Redirecting to https://release-assets.githubusercontent.com/github-production-release-asset/398923224/878f124e-26a5-4085-9c61-bf047a6b3447?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-12T14%3A44%3A51Z&rscd=attachment%3B+filename%3Dcommonlibsse-ng-prebuilt-v20.0.0-all-msvc.7z&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-12T13%3A44%3A43Z&ske=2026-12-12T14%3A44%3A51Z&sks=b&skv=2018-11-09&sig=9NMXRWTo9p6tMubKK3MGbm%2F4f2baz8RgLhVbQRhiS8U%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzA4NjA2NSwibmJmIjoxNzk3MDg0MjY1LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.UgJh1FZ4vTrzj8tklnb1JdVDZvrxh9D1m_yEASOthUA&response-content-disposition=attachment%3B%20filename%3Dcommonlibsse-ng-prebuilt-v20.0.0-all-msvc.7z&response-content-type=application%2Foctet-stream
+
+12/12 14:04:33 [[1;32mNOTICE[0m] CUID#10 - Redirecting to https://release-assets.githubusercontent.com/github-production-release-asset/398923224/878f124e-26a5-4085-9c61-bf047a6b3447?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-12T14%3A44%3A51Z&rscd=attachment%3B+filename%3Dcommonlibsse-ng-prebuilt-v20.0.0-all-msvc.7z&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-12T13%3A44%3A43Z&ske=2026-12-12T14%3A44%3A51Z&sks=b&skv=2018-11-09&sig=9NMXRWTo9p6tMubKK3MGbm%2F4f2baz8RgLhVbQRhiS8U%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzA4NjA2NSwibmJmIjoxNzk3MDg0MjY1LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.UgJh1FZ4vTrzj8tklnb1JdVDZvrxh9D1m_yEASOthUA&response-content-disposition=attachment%3B%20filename%3Dcommonlibsse-ng-prebuilt-v20.0.0-all-msvc.7z&response-content-type=application%2Foctet-stream
+
+12/12 14:04:33 [[1;32mNOTICE[0m] CUID#11 - Redirecting to https://release-assets.githubusercontent.com/github-production-release-asset/398923224/878f124e-26a5-4085-9c61-bf047a6b3447?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-12T14%3A44%3A51Z&rscd=attachment%3B+filename%3Dcommonlibsse-ng-prebuilt-v20.0.0-all-msvc.7z&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-12T13%3A44%3A43Z&ske=2026-12-12T14%3A44%3A51Z&sks=b&skv=2018-11-09&sig=9NMXRWTo9p6tMubKK3MGbm%2F4f2baz8RgLhVbQRhiS8U%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzA4NjA2NSwibmJmIjoxNzk3MDg0MjY1LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.UgJh1FZ4vTrzj8tklnb1JdVDZvrxh9D1m_yEASOthUA&response-content-disposition=attachment%3B%20filename%3Dcommonlibsse-ng-prebuilt-v20.0.0-all-msvc.7z&response-content-type=application%2Foctet-stream
+
+12/12 14:04:33 [[1;32mNOTICE[0m] Download complete: C:/Users/RUNNER~1/AppData/Local/Temp/.xmake/261212/_7fd5b731c2b548eedd18e1df6af99a34.7z
+
+Download Results:
+gid   |stat|avg speed  |path/URI
+======+====+===========+=======================================================
+ffdbe6|OK  |    87MiB/s|C:/Users/RUNNER~1/AppData/Local/Temp/.xmake/261212/_7fd5b731c2b548eedd18e1df6af99a34.7z
+
+Status Legend:
+(OK):download completed.
+C:\ProgramData\Chocolatey\bin\aria2c.exe --no-conf=true --console-log-level=notice "--user-agent=Xmake/3.1.3+HEAD.e844abc40 (Windows;)" --async-dns=false --split=5 --max-connection-per-server=4 --min-split-size=1M --allow-overwrite=true --auto-file-renaming=false --dir=C:\Users\RUNNER~1\AppData\Local\Temp\.xmake\261212 --out=_e9e6a31c5d436e3ae2e80f511f90b871 https://github.com/alandtse/CommonLibSSE-NG/releases/download/v20.0.0/commonlibsse-ng-prebuilt-v20.0.0-all-msvc.7z.sha256
+
+12/12 14:04:33 [[1;32mNOTICE[0m] Downloading 1 item(s)
+
+12/12 14:04:33 [[1;32mNOTICE[0m] CUID#7 - Redirecting to https://release-assets.githubusercontent.com/github-production-release-asset/398923224/74b66f94-d04e-4ceb-acee-5b85f670fc13?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-12T14%3A47%3A43Z&rscd=attachment%3B+filename%3Dcommonlibsse-ng-prebuilt-v20.0.0-all-msvc.7z.sha256&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-12T13%3A47%3A39Z&ske=2026-12-12T14%3A47%3A43Z&sks=b&skv=2018-11-09&sig=FK34njZVehzperE8kVQu2FJAmkdsuh9GWoqt54L7jqA%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzA4NDU2NiwibmJmIjoxNzk3MDg0MjY2LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.6gduWKPtRYpO-8b-MI_h6v9lIkaR9vcCcqgMWk3Dono&response-content-disposition=attachment%3B%20filename%3Dcommonlibsse-ng-prebuilt-v20.0.0-all-msvc.7z.sha256&response-content-type=application%2Foctet-stream
+
+12/12 14:04:33 [[1;32mNOTICE[0m] Download complete: C:/Users/RUNNER~1/AppData/Local/Temp/.xmake/261212/_e9e6a31c5d436e3ae2e80f511f90b871
+
+Download Results:
+gid   |stat|avg speed  |path/URI
+======+====+===========+=======================================================
+2b3aab|OK  |   9.7KiB/s|C:/Users/RUNNER~1/AppData/Local/Temp/.xmake/261212/_e9e6a31c5d436e3ae2e80f511f90b871
+
+Status Legend:
+(OK):download completed.
+C:\hostedtoolcache\windows\xmake\3.1.3\x64\winenv\bin\7z x -y C:\Users\RUNNER~1\AppData\Local\Temp\.xmake\261212\_7fd5b731c2b548eedd18e1df6af99a34.7z -snl- -oD:\a\NoHealthRegen\NoHealthRegen\lib\commonlibsse-ng\build\.prebuilt\v20.0.0
+
+7-Zip 24.08 (x64) : Copyright (c) 1999-2024 Igor Pavlov : 2024-08-11
+
+Scanning the drive for archives:
+1 file, 47111186 bytes (45 MiB)
+
+Extracting archive: C:\Users\RUNNER~1\AppData\Local\Temp\.xmake\261212\_7fd5b731c2b548eedd18e1df6af99a34.7z
+--
+Path = C:\Users\RUNNER~1\AppData\Local\Temp\.xmake\261212\_7fd5b731c2b548eedd18e1df6af99a34.7z
+Type = 7z
+Physical Size = 47111186
+Headers Size = 30810
+Method = LZMA2:28
+Solid = +
+Blocks = 1
+
+Everything is Ok
+
+Folders: 38
+Files: 2456
+Size:       1521425519
+Compressed: 47111186
+[0m[2mchecking for flags (-FS -Fd) ... [32;1mok[0m
+[0m[2m> cl.exe "-FS" "-FdC:\Users\RUNNER~1\AppData\Local\Temp\.xmake\261212\_44eb0fc70963d5e6436e28c4dc6ab714.pdb" "-nologo"[0m
+[0m[2mchecking for flags (-O2) ... [32;1mok[0m
+[0m[2m> cl.exe "-O2" "-nologo"[0m
+[0m[2mchecking for flags (-std:c++23) ... [32;1mok[0m
+[0m[2m> cl.exe "-std:c++23" "-nologo"[0m
+[0m[2mchecking for flags (/EHsc) ... [32;1mok[0m
+[0m[2m> cl.exe "/EHsc" "-nologo"[0m
+[0m[2mchecking for flags (/permissive-) ... [32;1mok[0m
+[0m[2m> cl.exe "/permissive-" "-nologo"[0m
+[0m[2mchecking for flags (/Zc:preprocessor) ... [32;1mok[0m
+[0m[2m> cl.exe "/Zc:preprocessor" "-nologo"[0m
+[0m[2mchecking for flags (-DNDEBUG) ... [32;1mok[0m
+[0m[2m> cl.exe "-DNDEBUG" "-nologo"[0m
+[0m[32;1m[ 28%]:[0m [2m[36;1m<NoHealthRegen>[0m compiling.releasedbg build\.gens\NoHealthRegen\windows\x64\releasedbg\src\pch.h[0m
+"C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\cl.exe" -c -Yc -nologo -MD -Zi -FS -Fdbuild\windows\x64\releasedbg\compile.NoHealthRegen.pdb -W4 -O2 -std:c++23 -FID:\a\NoHealthRegen\NoHealthRegen\build\.gens\NoHealthRegen\windows\x64\releasedbg\src\pch.h -Isrc -ID:\a\NoHealthRegen\NoHealthRegen\lib\commonlibsse-ng\extern\openvr\headers -Ilib\commonlibsse-ng\include -DHAS_SKYRIM_MULTI_TARGETING=1 -DENABLE_SKYRIM_SE=1 -DENABLE_SKYRIM_AE=1 -DENABLE_SKYRIM_VR=1 -DSKSE_SUPPORT_PATCH_SAFETY=1 -DSPDLOG_COMPILED_LIB -DSPDLOG_USE_STD_FORMAT -DSPDLOG_WCHAR_TO_UTF8_SUPPORT -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\d\directxmath\2024.02\b43cee1705a040bdb171c586b0ad9685\include\directxmath -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\d\directxtk\24.2.0\f6fb9eaf439246fdb823f48a8816ec0c\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\s\spdlog\v1.16.0\1053dccb2da94316b3bef3cb1db15374\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\r\rapidcsv\v8.92\3ea9c5686c084d99b7090d143af1b725\include /EHsc /permissive- /Zc:preprocessor -DNDEBUG -TP -Fpbuild\.objs\NoHealthRegen\windows\x64\releasedbg\gens\src\cxx\pch.h_v145.pch -Fobuild\.objs\NoHealthRegen\windows\x64\releasedbg\gens\src\cxx\pch.h_v145.pch.obj build\.gens\NoHealthRegen\windows\x64\releasedbg\src\pch.h
+[0m[32;1m[ 38%]:[0m [2m[36;1m<NoHealthRegen>[0m compiling.releasedbg build\.gens\NoHealthRegen\windows\x64\releasedbg\commonlibsse-ng-plugin.cpp[0m
+"C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\cl.exe" -c -nologo -MD -Zi -FS -Fdbuild\windows\x64\releasedbg\compile.NoHealthRegen.pdb -W4 -O2 -std:c++23 -YuD:\a\NoHealthRegen\NoHealthRegen\build\.gens\NoHealthRegen\windows\x64\releasedbg\src\pch.h -FID:\a\NoHealthRegen\NoHealthRegen\build\.gens\NoHealthRegen\windows\x64\releasedbg\src\pch.h -Fpbuild\.objs\NoHealthRegen\windows\x64\releasedbg\gens\src\cxx\pch.h_v145.pch -Isrc -ID:\a\NoHealthRegen\NoHealthRegen\lib\commonlibsse-ng\extern\openvr\headers -Ilib\commonlibsse-ng\include -DHAS_SKYRIM_MULTI_TARGETING=1 -DENABLE_SKYRIM_SE=1 -DENABLE_SKYRIM_AE=1 -DENABLE_SKYRIM_VR=1 -DSKSE_SUPPORT_PATCH_SAFETY=1 -DSPDLOG_COMPILED_LIB -DSPDLOG_USE_STD_FORMAT -DSPDLOG_WCHAR_TO_UTF8_SUPPORT -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\d\directxmath\2024.02\b43cee1705a040bdb171c586b0ad9685\include\directxmath -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\d\directxtk\24.2.0\f6fb9eaf439246fdb823f48a8816ec0c\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\s\spdlog\v1.16.0\1053dccb2da94316b3bef3cb1db15374\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\r\rapidcsv\v8.92\3ea9c5686c084d99b7090d143af1b725\include /EHsc /permissive- /Zc:preprocessor -DNDEBUG -Fobuild\.objs\NoHealthRegen\windows\x64\releasedbg\gens\.\commonlibsse-ng-plugin.cpp.obj build\.gens\NoHealthRegen\windows\x64\releasedbg\commonlibsse-ng-plugin.cpp
+[0m[32;1m[ 38%]:[0m [2m[36;1m<NoHealthRegen>[0m compiling.releasedbg src\main.cpp[0m
+"C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\cl.exe" -c -nologo -MD -Zi -FS -Fdbuild\windows\x64\releasedbg\compile.NoHealthRegen.pdb -W4 -O2 -std:c++23 -YuD:\a\NoHealthRegen\NoHealthRegen\build\.gens\NoHealthRegen\windows\x64\releasedbg\src\pch.h -FID:\a\NoHealthRegen\NoHealthRegen\build\.gens\NoHealthRegen\windows\x64\releasedbg\src\pch.h -Fpbuild\.objs\NoHealthRegen\windows\x64\releasedbg\gens\src\cxx\pch.h_v145.pch -Isrc -ID:\a\NoHealthRegen\NoHealthRegen\lib\commonlibsse-ng\extern\openvr\headers -Ilib\commonlibsse-ng\include -DHAS_SKYRIM_MULTI_TARGETING=1 -DENABLE_SKYRIM_SE=1 -DENABLE_SKYRIM_AE=1 -DENABLE_SKYRIM_VR=1 -DSKSE_SUPPORT_PATCH_SAFETY=1 -DSPDLOG_COMPILED_LIB -DSPDLOG_USE_STD_FORMAT -DSPDLOG_WCHAR_TO_UTF8_SUPPORT -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\d\directxmath\2024.02\b43cee1705a040bdb171c586b0ad9685\include\directxmath -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\d\directxtk\24.2.0\f6fb9eaf439246fdb823f48a8816ec0c\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\s\spdlog\v1.16.0\1053dccb2da94316b3bef3cb1db15374\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\r\rapidcsv\v8.92\3ea9c5686c084d99b7090d143af1b725\include /EHsc /permissive- /Zc:preprocessor -DNDEBUG -Fobuild\.objs\NoHealthRegen\windows\x64\releasedbg\src\main.cpp.obj src\main.cpp
+[0mchecking for rc.exe ... [32;1mC:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\rc.exe[0m
+[0m[2mchecking for the windows resource compiler (mrc) ... [32;1mrc.exe[0m
+[0mchecking for C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\rc.exe ... [32;1mc:\program files (x86)\windows kits\10\bin\10.0.26100.0\x64\rc.exe[0m
+[0m[2mchecking for flags (-nologo) ... [32;1mok[0m
+[0m[2m> rc.exe "-nologo"[0m
+[0m[32;1m[ 38%]:[0m [2m[36;1m<NoHealthRegen>[0m compiling.releasedbg build\.gens\NoHealthRegen\windows\x64\releasedbg\commonlib-plugin.rc[0m
+"C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\rc.exe" -nologo -DHAS_SKYRIM_MULTI_TARGETING=1 -DENABLE_SKYRIM_SE=1 -DENABLE_SKYRIM_AE=1 -DENABLE_SKYRIM_VR=1 -DSKSE_SUPPORT_PATCH_SAFETY=1 -DSPDLOG_COMPILED_LIB -DSPDLOG_USE_STD_FORMAT -DSPDLOG_WCHAR_TO_UTF8_SUPPORT -Isrc -ID:\a\NoHealthRegen\NoHealthRegen\lib\commonlibsse-ng\extern\openvr\headers -Ilib\commonlibsse-ng\include -IC:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\include -IC:\Users\runneradmin\AppData\Local\.xmake\packages\d\directxmath\2024.02\b43cee1705a040bdb171c586b0ad9685\include\directxmath -IC:\Users\runneradmin\AppData\Local\.xmake\packages\d\directxtk\24.2.0\f6fb9eaf439246fdb823f48a8816ec0c\include -IC:\Users\runneradmin\AppData\Local\.xmake\packages\s\spdlog\v1.16.0\1053dccb2da94316b3bef3cb1db15374\include -IC:\Users\runneradmin\AppData\Local\.xmake\packages\r\rapidcsv\v8.92\3ea9c5686c084d99b7090d143af1b725\include -Fobuild\.objs\NoHealthRegen\windows\x64\releasedbg\gens\.\commonlib-plugin.rc.obj build\.gens\NoHealthRegen\windows\x64\releasedbg\commonlib-plugin.rc
+[0m[33;1mD:\a\NoHealthRegen\NoHealthRegen\src\SKSEMenuFramework.h(293): warning C4996: 'std::codecvt_utf8<char32_t,1114111,(std::codecvt_mode)0>': warning STL4017: std::wbuffer_convert, std::wstring_convert, and the <codecvt> header (containing std::codecvt_mode, std::codecvt_utf8, std::codecvt_utf16, and std::codecvt_utf8_utf16) are deprecated in C++17. (The std::codecvt class template is NOT deprecated.) The C++ Standard doesn't provide equivalent non-deprecated functionality; consider using MultiByteToWideChar() and WideCharToMultiByte() from <Windows.h> instead. You can define _SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING or _SILENCE_ALL_CXX17_DEPRECATION_WARNINGS to suppress this warning.
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\codecvt(34): note: see declaration of 'std::codecvt_utf8'
+D:\a\NoHealthRegen\NoHealthRegen\src\SKSEMenuFramework.h(293): warning C4996: 'std::wstring_convert<std::codecvt_utf8<char32_t,1114111,(std::codecvt_mode)0>,char32_t,std::allocator<char32_t>,std::allocator<char>>': warning STL4017: std::wbuffer_convert, std::wstring_convert, and the <codecvt> header (containing std::codecvt_mode, std::codecvt_utf8, std::codecvt_utf16, and std::codecvt_utf8_utf16) are deprecated in C++17. (The std::codecvt class template is NOT deprecated.) The C++ Standard doesn't provide equivalent non-deprecated functionality; consider using MultiByteToWideChar() and WideCharToMultiByte() from <Windows.h> instead. You can define _SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING or _SILENCE_ALL_CXX17_DEPRECATION_WARNINGS to suppress this warning.
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\xlocbuf(303): note: see declaration of 'std::wstring_convert'
+D:\a\NoHealthRegen\NoHealthRegen\src\SKSEMenuFramework.h(293): warning C4996: 'std::wstring_convert<std::codecvt_utf8<char32_t,1114111,(std::codecvt_mode)0>,char32_t,std::allocator<char32_t>,std::allocator<char>>::wstring_convert': warning STL4017: std::wbuffer_convert, std::wstring_convert, and the <codecvt> header (containing std::codecvt_mode, std::codecvt_utf8, std::codecvt_utf16, and std::codecvt_utf8_utf16) are deprecated in C++17. (The std::codecvt class template is NOT deprecated.) The C++ Standard doesn't provide equivalent non-deprecated functionality; consider using MultiByteToWideChar() and WideCharToMultiByte() from <Windows.h> instead. You can define _SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING or _SILENCE_ALL_CXX17_DEPRECATION_WARNINGS to suppress this warning.
+D:\a\NoHealthRegen\NoHealthRegen\src\SKSEMenuFramework.h(294): warning C4996: 'std::wstring_convert<std::codecvt_utf8<char32_t,1114111,(std::codecvt_mode)0>,char32_t,std::allocator<char32_t>,std::allocator<char>>::to_bytes': warning STL4017: std::wbuffer_convert, std::wstring_convert, and the <codecvt> header (containing std::codecvt_mode, std::codecvt_utf8, std::codecvt_utf16, and std::codecvt_utf8_utf16) are deprecated in C++17. (The std::codecvt class template is NOT deprecated.) The C++ Standard doesn't provide equivalent non-deprecated functionality; consider using MultiByteToWideChar() and WideCharToMultiByte() from <Windows.h> instead. You can define _SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING or _SILENCE_ALL_CXX17_DEPRECATION_WARNINGS to suppress this warning.
+D:\a\NoHealthRegen\NoHealthRegen\src\SKSEMenuFramework.h(1414): warning C4099: 'ImGuiMCP::ImGuiTextFilter': type name first seen using 'struct' now seen using 'class'
+D:\a\NoHealthRegen\NoHealthRegen\src\SKSEMenuFramework.h(1414): note: see declaration of 'ImGuiMCP::ImGuiTextFilter'
+D:\a\NoHealthRegen\NoHealthRegen\src\SKSEMenuFramework.h(2442): warning C5054: operator '|': deprecated between enumerations of different types
+D:\a\NoHealthRegen\NoHealthRegen\src\SKSEMenuFramework.h(2613): warning C5054: operator '|': deprecated between enumerations of different types
+D:\a\NoHealthRegen\NoHealthRegen\src\SKSEMenuFramework.h(2614): warning C5054: operator '|': deprecated between enumerations of different types[0m
+[0m[2mchecking for the shared library linker (sh) ... [32;1mlink.exe[0m
+[0m[32;1m[ 66%]:[0m [2m[36;1m<NoHealthRegen>[0m [36;1mlinking.releasedbg NoHealthRegen.dll[0m
+"C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\link.exe" -dll -nologo -machine:x64 -libpath:D:\a\NoHealthRegen\NoHealthRegen\lib\commonlibsse-ng\build\.prebuilt\v20.0.0\commonlibsse-ng-prebuilt-v20.0.0-all-msvc\lib -libpath:C:\Users\runneradmin\AppData\Local\.xmake\packages\c\commonlib-shared\2026.11.16\f1820c02fba341ca89cf0aeca78d2eeb\lib -libpath:C:\Users\runneradmin\AppData\Local\.xmake\packages\d\directxtk\24.2.0\f6fb9eaf439246fdb823f48a8816ec0c\lib -libpath:C:\Users\runneradmin\AppData\Local\.xmake\packages\s\spdlog\v1.16.0\1053dccb2da94316b3bef3cb1db15374\lib /opt:ref /opt:icf -debug -pdb:build\windows\x64\releasedbg\NoHealthRegen.pdb commonlibsse-ng.lib commonlib-shared.lib DirectXTK.lib spdlog.lib advapi32.lib bcrypt.lib d3d11.lib d3dcompiler.lib dbghelp.lib dxgi.lib ole32.lib shell32.lib user32.lib version.lib ws2_32.lib -out:build\windows\x64\releasedbg\NoHealthRegen.dll build\.objs\NoHealthRegen\windows\x64\releasedbg\src\main.cpp.obj build\.objs\NoHealthRegen\windows\x64\releasedbg\gens\.\commonlibsse-ng-plugin.cpp.obj build\.objs\NoHealthRegen\windows\x64\releasedbg\gens\.\commonlib-plugin.rc.obj build\.objs\NoHealthRegen\windows\x64\releasedbg\gens\src\cxx\pch.h_v145.pch.obj /implib:build\windows\x64\releasedbg\NoHealthRegen.lib
+[0m[2mchecking for the c compiler (cc) ... [32;1mcl.exe[0m
+
+build cache stats:
+cache directory: build\.build_cache
+cache hit rate: 0%
+cache hit: 0
+cache hit total time: 0.000s
+cache miss: 0
+cache miss total time: 0.000s
+new cached files: 0
+remote cache hit: 0
+remote new cached files: 0
+preprocess failed: 0
+compile fallback count: 0
+compile total time: 0.000s
+
+[0m[32;1m[100%]:[0m [2m[32;1mbuild ok, spent 19.343s[0m
